@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashwin Prasad — engineer, founder</title>
+<meta name="description" content="Ashwin Prasad builds financial infrastructure: agentic finance systems at Nien, synthetic assets at ODX, BNPL lending at ZeroPay. Go, Rust, TypeScript, Solidity.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ashwin Prasad — engineer, founder">
+<meta property="og:description" content="Fifteen years of shipping financial infrastructure: agentic finance at Nien, synthetic assets at ODX, BNPL at ZeroPay.">
+<meta property="og:url" content="https://hwnprsd.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070707;
+    --bg-2:#0c0c0c;
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.18);
+    --fg:#f2f0ec;
+    --fg-2:#a09c96;
+    --fg-3:#5a5754;
+    --accent:#ff5c33;
+    --sans:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --gutter:clamp(20px,5vw,72px);
+    --max:1180px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;
+    line-height:1.55;letter-spacing:-.006em;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  ::selection{background:var(--accent);color:#000}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.03;mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size:160px 160px}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+  .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.012em}
+  .dim{color:var(--fg-2)}
+
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv[data-d="1"]{transition-delay:.07s}.rv[data-d="2"]{transition-delay:.14s}
+  .rv[data-d="3"]{transition-delay:.21s}.rv[data-d="4"]{transition-delay:.28s}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .4s,border-color .4s}
+  .nav.scrolled{background:rgba(7,7,7,.74);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+  .brand .dot{width:7px;height:7px;background:var(--accent);border-radius:50%;flex:none}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{font-size:13px;color:var(--fg-2);transition:color .2s}
+  .nav ul a:hover{color:var(--fg)}
+  @media (max-width:760px){.nav ul{display:none}}
+
+  /* hero */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(48px,8vh,96px);position:relative}
+  .hero::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(var(--max),100%);height:100%;
+    background:radial-gradient(60% 45% at 18% 32%,rgba(255,92,51,.10),transparent 70%);pointer-events:none}
+  .hero-top{margin-bottom:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--fg-3)}
+  h1{font-size:clamp(42px,8.2vw,104px);line-height:.95;letter-spacing:-.045em;font-weight:400;max-width:14ch;text-wrap:balance}
+  h1 .serif{color:#fff;font-size:1.05em}
+  .lede{margin-top:clamp(24px,4vh,40px);font-size:clamp(16px,1.45vw,20px);line-height:1.5;color:var(--fg-2);max-width:56ch}
+  .lede b{color:var(--fg);font-weight:500}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;font-size:13.5px;
+    border:1px solid var(--line-2);position:relative;overflow:hidden;transition:color .3s,border-color .3s}
+  .btn::before{content:"";position:absolute;inset:0;background:var(--fg);transform:translateY(101%);transition:transform .5s var(--ease)}
+  .btn>*{position:relative;z-index:1}
+  .btn:hover{color:#000;border-color:var(--fg)}
+  .btn:hover::before{transform:none}
+  .btn.primary{background:var(--fg);color:#000;border-color:var(--fg)}
+  .btn.primary::before{background:var(--accent)}
+  .btn.primary:hover{border-color:var(--accent);color:#000}
+
+  /* sections */
+  section{padding:clamp(72px,11vh,132px) 0;border-top:1px solid var(--line)}
+  .shead{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(36px,6vh,64px)}
+  .shead .mono{color:var(--fg-3);flex:none}
+  .shead h2{font-size:clamp(24px,3vw,36px);font-weight:400;letter-spacing:-.03em;line-height:1.15}
+  .shead h2 .serif{color:#fff}
+
+  /* now */
+  .now{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media (max-width:760px){.now{grid-template-columns:1fr}}
+  .card{background:var(--bg);padding:clamp(24px,3.4vw,38px);display:flex;flex-direction:column;gap:14px;transition:background .35s}
+  .card:hover{background:var(--bg-2)}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .card h3{font-size:21px;font-weight:500;letter-spacing:-.02em}
+  .card .role{color:var(--fg-3)}
+  .card p{color:var(--fg-2);font-size:15px;max-width:46ch}
+  .card .link{margin-top:auto;padding-top:12px;color:var(--fg);font-size:13px;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--line-2);align-self:flex-start;transition:border-color .25s,color .25s}
+  .card .link:hover{color:var(--accent);border-color:var(--accent)}
+  .card .link span{transition:transform .3s var(--ease)}
+  .card .link:hover span{transform:translateX(3px)}
+
+  /* timeline */
+  .tl{display:flex;flex-direction:column}
+  .row{display:grid;grid-template-columns:96px 1fr 1.25fr;gap:clamp(16px,3vw,44px);padding:clamp(22px,3vh,34px) 0;border-bottom:1px solid var(--line);align-items:start}
+  .row:first-child{border-top:1px solid var(--line)}
+  @media (max-width:800px){.row{grid-template-columns:1fr;gap:12px}}
+  .row .yr{font-family:var(--mono);font-size:12px;color:var(--fg-3);letter-spacing:.06em;padding-top:5px}
+  .row h3{font-size:clamp(20px,2.4vw,28px);font-weight:400;letter-spacing:-.028em}
+  .row .role{color:var(--fg-3);font-size:13.5px;margin-top:4px}
+  .row p{color:var(--fg-2);font-size:15px;max-width:52ch}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .facts b{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--fg-2);border:1px solid var(--line);padding:5px 9px}
+  .facts b.hot{color:var(--accent);border-color:rgba(255,92,51,.35)}
+
+  /* repos */
+  .repos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  @media (max-width:900px){.repos{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.repos{grid-template-columns:1fr}}
+  .repo{background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:9px;min-height:148px;transition:background .3s}
+  .repo:hover{background:var(--bg-2)}
+  .repo .nm{font-family:var(--mono);font-size:13px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .repo:hover .nm{color:var(--accent)}
+  .repo p{font-size:13.5px;color:var(--fg-2);line-height:1.45}
+  .repo .lang{margin-top:auto;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3)}
+
+  /* stack + contact */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px)}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  .stack{display:flex;flex-wrap:wrap;gap:8px}
+  .stack i{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--fg-2);border:1px solid var(--line);padding:7px 11px}
+  .contact p{color:var(--fg-2);font-size:16px;max-width:44ch}
+  .links{margin-top:26px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .links a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;transition:padding .3s var(--ease),color .25s}
+  .links a:hover{padding-left:10px;color:var(--accent)}
+  .links a em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--fg-3)}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i class="dot"></i>Ashwin Prasad</a>
+    <ul>
+      <li><a href="#now">Now</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#code">Open source</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-top">
+    <span class="mono">Ashwin Prasad — hwnprsd</span>
+    <span class="mono" id="clock"></span>
+  </div>
+  <div class="wrap">
+    <h1 class="rv">Financial infrastructure, <span class="serif">built to be trusted</span> with money.</h1>
+    <p class="lede rv" data-d="1">Engineer and founder. I build systems that move real value —
+      <b>agentic finance at Nien</b>, synthetic assets and order execution at <b>ODX</b>,
+      consumer lending at <b>ZeroPay</b>. Mostly Go, Rust, TypeScript and Solidity, mostly close to the metal.</p>
+    <div class="ctas rv" data-d="2">
+      <a class="btn primary" href="#work"><span>Track record</span></a>
+      <a class="btn" href="https://github.com/hwnprsd" rel="me"><span>GitHub</span></a>
+    </div>
+  </div>
+</header>
+
+<section id="now">
+  <div class="wrap">
+    <div class="shead rv"><span class="mono">01 / Now</span><h2>What I'm <span class="serif">building</span></h2></div>
+    <div class="now rv" data-d="1">
+      <article class="card">
+        <div class="top"><h3>Nien</h3><span class="mono role">Founder</span></div>
+        <p>Agentic finance infrastructure: the deterministic policy layer, controls and rails that let AI agents
+          touch a company's money without a language model ever sitting in the payment path.</p>
+        <a class="link" href="https://nienhq.github.io/">nienhq.github.io <span>&rarr;</span></a>
+      </article>
+      <article class="card">
+        <div class="top"><h3>Onpar Labs</h3><span class="mono role">Co-founder</span></div>
+        <p>Forward deployed engineering for AI-native enterprises. Engineers embed with the customer and take
+          frontier models from pilot to production at institutional scale.</p>
+        <a class="link" href="https://onpar.in/">onpar.in <span>&rarr;</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="shead rv"><span class="mono">02 / Work</span><h2>Six years of shipping, <span class="serif">three companies deep</span></h2></div>
+    <div class="tl">
+      <article class="row rv">
+        <div class="yr">2023 &rarr;</div>
+        <div><h3>ODX</h3><div class="role">Co-founder &amp; Technical Lead — formerly Ordinox</div></div>
+        <div>
+          <p>Omnichain synthetic assets on Sonic. xAssets mint 1:1 against USDC, stay always redeemable, and compose
+            across chains on top of an omnichain order-execution layer. Led it from first commit to mainnet-ready.</p>
+          <div class="facts"><b class="hot">46K testnet users</b><b>5M+ testnet txs</b><b>~$1.5M raised</b><b>Audited by Cantina</b></div>
+        </div>
+      </article>
+      <article class="row rv">
+        <div class="yr">2021</div>
+        <div><h3>ZeroPay</h3><div class="role">Chief Technology Officer</div></div>
+        <div>
+          <p>Buy-now-pay-later lending in India. Built and scaled the platform through its full run, until RBI
+            regulation reshaped the sector.</p>
+          <div class="facts"><b class="hot">400K+ users</b><b>₹50Cr+ loans managed</b></div>
+        </div>
+      </article>
+      <article class="row rv">
+        <div class="yr">2020</div>
+        <div><h3>OnPar Labs</h3><div class="role">Co-founder</div></div>
+        <div>
+          <p>Started as a twelve-developer client studio building for Tata and iHeartMedia. Left a Master's in
+            Software Engineering and Applied AI at the University of Maryland to run it full time.</p>
+          <div class="facts"><b>12 engineers</b><b>Tata</b><b>iHeartMedia</b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="wrap">
+    <div class="shead rv"><span class="mono">03 / Open source</span><h2>Things I left <span class="serif">out in the open</span></h2></div>
+    <div class="repos rv" data-d="1">
+      <a class="repo" href="https://github.com/NienHQ/tally">
+        <div class="nm">tally</div><p>Portable REST connector for TallyPrime — read, write, dump and sync against a running Tally instance.</p><div class="lang">Go · MIT</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/tss-playground">
+        <div class="nm">tss-playground</div><p>A decentralised network implementing distributed key generation and threshold signatures.</p><div class="lang">Go</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/ordinox-ecdsa">
+        <div class="nm">ordinox-ecdsa</div><p>ECDSA primitives behind Ordinox's cross-chain signing.</p><div class="lang">Rust</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/go-easy-docs">
+        <div class="nm">go-easy-docs</div><p>A saner Swagger alternative for go-fiber services.</p><div class="lang">Go</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/go-openapi">
+        <div class="nm">go-openapi</div><p>Automatic OpenAPI documentation generation for Go servers.</p><div class="lang">Go</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/mongoose-go">
+        <div class="nm">mongoose-go</div><p>A fast, handy wrapper around the official MongoDB driver.</p><div class="lang">Go</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/libp2p-playground">
+        <div class="nm">libp2p-playground</div><p>Experiments in DHT peer discovery and reconnection behaviour.</p><div class="lang">Go</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/solace-rn">
+        <div class="nm">solace-rn</div><p>React Native client for Solace, a non-custodial guardian-recovery wallet on Solana.</p><div class="lang">TypeScript</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/ord-util">
+        <div class="nm">ord-util</div><p>Utilities for inscribing ordinals on Bitcoin.</p><div class="lang">TypeScript</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/go-micrograd">
+        <div class="nm">go-micrograd</div><p>Backpropagation and gradient descent from scratch, ported to Go.</p><div class="lang">Go</div></a>
+      <a class="repo" href="https://github.com/hwnprsd/waybar-llcw">
+        <div class="nm">waybar-llcw</div><p>Waybar module and fuzzel dropdown for controlling Lian Li wireless fans on Linux.</p><div class="lang">Shell</div></a>
+      <a class="repo" href="https://github.com/hwnprsd?tab=repositories">
+        <div class="nm">…and the rest</div><p>Escrows, relayers, keyboard firmware, dotfiles and a habit tracker nobody asked for.</p><div class="lang">GitHub</div></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap cols">
+    <div>
+      <div class="shead rv"><span class="mono">04 / Stack</span></div>
+      <div class="stack rv" data-d="1">
+        <i>Go</i><i>Rust</i><i>TypeScript</i><i>Solidity</i><i>Python</i>
+        <i>Postgres</i><i>libp2p</i><i>EVM</i><i>Solana</i><i>Stellar</i><i>ZK</i><i>Linux</i>
+      </div>
+    </div>
+    <div class="contact">
+      <div class="shead rv"><span class="mono">05 / Contact</span></div>
+      <p class="rv" data-d="1">If you're building something that has to be right the first time it touches money, I'd like to hear about it.</p>
+      <div class="links rv" data-d="2">
+        <a href="mailto:d3fkonmusic@gmail.com"><span>d3fkonmusic@gmail.com</span><em>Email</em></a>
+        <a href="https://github.com/hwnprsd" rel="me"><span>github.com/hwnprsd</span><em>GitHub</em></a>
+        <a href="https://nienhq.github.io/"><span>nienhq.github.io</span><em>Nien</em></a>
+        <a href="https://onpar.in/"><span>onpar.in</span><em>Onpar Labs</em></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© <span id="yr">2026</span> Ashwin Prasad</span>
+    <span class="mono">Built by hand · hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var nav = document.querySelector('.nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 24); };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+
+  var clock = document.getElementById('clock');
+  var tick = function(){
+    clock.textContent = new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit'}) + ' local';
+  };
+  tick(); setInterval(tick, 1000);
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
